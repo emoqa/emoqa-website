@@ -20,6 +20,9 @@
 # production
 /build
 
+# blog database and uploads
+/data/
+
 # misc
 .DS_Store
 *.pem

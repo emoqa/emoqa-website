@@ -32,6 +32,7 @@ const products = [
 const navLinks = [
   { label: "Services", href: "/services" },
   { label: "About",    href: "/about" },
+  { label: "Blogs",    href: "/blogs" },
   { label: "Contact",  href: "/contact" },
 ];
 
@@ -79,7 +80,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav style={{ display: "flex", alignItems: "center", gap: "32px" }} className="hidden md:flex">
+        <nav style={{ alignItems: "center", gap: "32px" }} className="hidden md:flex">
           {/* Products dropdown */}
           <div
             ref={dropRef}
@@ -171,7 +172,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex" style={{ display: "flex", alignItems: "center" }}>
+        <div className="hidden md:flex" style={{ alignItems: "center" }}>
           <Link
             href="/contact"
             style={{
