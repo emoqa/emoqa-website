@@ -41,3 +41,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 - Posts, the login and uploaded images live in `data/` (git-ignored). Back this folder up.
 - Set `BLOG_DATA_DIR` to keep that folder somewhere else. In production it must be outside the deploy folder.
 - The site now needs a Node 22 server instead of static hosting. See [deploy/README.md](deploy/README.md).
+
+## Products and inquiries
+
+- Product pages are data: add a file in `content/products/` and list it in `content/products/index.ts`.
+- Contact form messages are stored in the same database as the blog. Read them at `/admin/inquiries`.

@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
   output: process.env.BUILD_STANDALONE ? "standalone" : undefined,
   trailingSlash: true,
   images: { unoptimized: true },
+  // Addresses used before the product portfolio was restructured.
+  async redirects() {
+    return [
+      { source: "/products/cms", destination: "/products/digital-signage-cms/", permanent: true },
+      { source: "/products/healthcare", destination: "/products/healthcare-kiosk/", permanent: true },
+      { source: "/products/ai", destination: "/products/ai-teacher/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

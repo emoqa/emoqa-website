@@ -3,7 +3,7 @@ import { blogFontVariables } from "@/lib/fonts";
 import "./admin.css";
 
 export const metadata: Metadata = {
-  title: "Blog Admin — Emoqa",
+  title: "Admin | EMOQA",
   robots: { index: false, follow: false },
 };
 

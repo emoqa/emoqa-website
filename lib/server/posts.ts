@@ -1,6 +1,6 @@
 import "server-only";
 import {
-  ACCENTS, FONTS, ICONS, formatDate, readTime, slugify, stateOf,
+  ACCENTS, FONTS, ICONS, brandAccent, formatDate, readTime, slugify, stateOf,
   type BlogIcon, type BlogSummary, type Post, type PostFields, type PostState, type Revision, type StoredStatus,
 } from "@/lib/blog-types";
 import { ApiError } from "./api-error";
@@ -23,7 +23,7 @@ function toPost(r: Row): Post {
     category: r.category as string,
     tags: JSON.parse(r.tags as string),
     author: r.author as string,
-    accent: r.accent as string,
+    accent: brandAccent(r.accent as string),
     icon: r.icon as BlogIcon,
     titleFont: r.title_font as string,
     bodyFont: r.body_font as string,

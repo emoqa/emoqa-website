@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Bot, Cpu, HeartPulse, Monitor, TabletSmartphone, WifiOff } from "lucide-react";
-import type { BlogIcon, BlogSummary } from "@/lib/blog-types";
+import { accentText, type BlogIcon, type BlogSummary } from "@/lib/blog-types";
 
 const icons: Record<BlogIcon, typeof Bot> = {
   signage: Monitor,
@@ -44,25 +44,25 @@ export function BlogCover({ blog, height = 190 }: { blog: Cover; height?: number
 
 export default function BlogCard({ blog }: { blog: BlogSummary }) {
   return (
-    <Link href={`/blogs/${blog.slug}`} className="blog-card hover-lift">
+    <Link href={`/blogs/${blog.slug}`} className="blog-card">
       <BlogCover blog={blog} />
       <div style={{ padding: "28px", display: "flex", flexDirection: "column", gap: "14px", flex: 1 }}>
         {blog.category && (
           <span style={{
-            width: "fit-content", padding: "4px 12px", borderRadius: "999px",
-            fontSize: "12px", fontWeight: 600, background: `${blog.accent}12`, color: blog.accent,
+            width: "fit-content", padding: "4px 12px", borderRadius: "8px",
+            fontSize: "14px", fontWeight: 500, background: `${blog.accent}1c`, color: accentText(blog.accent),
           }}>
             {blog.category}
           </span>
         )}
-        <h3 style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.3, color: "#1D1D1F", overflowWrap: "anywhere" }}>{blog.title}</h3>
-        <p style={{ fontSize: "14px", color: "#6E6E73", lineHeight: 1.7, flex: 1 }}>{blog.excerpt}</p>
+        <h3 style={{ fontSize: "22px", lineHeight: 1.22, color: "var(--text)", overflowWrap: "anywhere" }}>{blog.title}</h3>
+        <p style={{ fontSize: "16px", color: "var(--muted)", lineHeight: 1.55, flex: 1 }}>{blog.excerpt}</p>
         <div style={{
           display: "flex", justifyContent: "space-between", gap: "12px", paddingTop: "16px",
-          borderTop: "1px solid rgba(0,0,0,0.07)", fontSize: "13px", color: "#6E6E73",
+          borderTop: "1px solid var(--line)", fontSize: "15px", color: "var(--muted)",
         }}>
-          <span>{blog.date} · {blog.readTime}</span>
-          <span style={{ fontWeight: 700, color: "#4B00A0", whiteSpace: "nowrap" }}>Read →</span>
+          <span>{blog.date}, {blog.readTime}</span>
+          <span style={{ fontWeight: 500, color: "var(--purple)", whiteSpace: "nowrap" }}>Read</span>
         </div>
       </div>
     </Link>

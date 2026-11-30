@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = post.seoDescription || post.excerpt;
   return {
     title, description,
+    alternates: { canonical: `/blogs/${post.slug}/` },
     openGraph: {
       title, description, type: "article", siteName: "Emoqa", url: `/blogs/${post.slug}/`,
       publishedTime: post.publishAt ?? undefined, modifiedTime: post.updatedAt,
@@ -34,8 +35,8 @@ export default async function BlogPage({ params }: Props) {
     <>
       <article className={blogFontVariables} style={{ padding: "120px 24px 100px", background: "#fff" }}>
         <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-          <Link href="/blogs" style={{ fontSize: "14px", fontWeight: 600, color: "#4B00A0", textDecoration: "none" }}>
-            ← All blogs
+          <Link href="/blogs" style={{ display: "inline-block", padding: "10px 0", fontWeight: 500, color: "var(--purple)", textUnderlineOffset: "5px" }}>
+            All articles
           </Link>
           <BlogArticle post={post} date={formatDate(post.publishAt)} />
         </div>

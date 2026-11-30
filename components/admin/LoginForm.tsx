@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Image from "next/image";
+import Logo, { Mark } from "@/components/site/Logo";
 import { callApi, messageOf } from "./client-api";
 
 export default function LoginForm() {
@@ -24,8 +24,9 @@ export default function LoginForm() {
 
   return (
     <div className="adm-login">
+      <div className="adm-login-mark" aria-hidden><Mark mono="currentColor" size={900} /></div>
       <form className="adm-card" onSubmit={submit}>
-        <Image src="/logo.png" alt="" width={44} height={44} style={{ objectFit: "contain" }} />
+        <Logo />
         <h1 className="adm-h1">Blog admin</h1>
         <label className="adm-field">
           <span>Username</span>

@@ -24,7 +24,7 @@ const ICON_LABELS: Record<BlogIcon, string> = {
 type Fields = Omit<PostFields, "content">;
 
 const EMPTY: Fields = {
-  title: "", slug: "", excerpt: "", cover: "", coverAlt: "", category: "", tags: [], author: "Emoqa Team",
+  title: "", slug: "", excerpt: "", cover: "", coverAlt: "", category: "", tags: [], author: "EMOQA Team",
   accent: ACCENTS[0], icon: "signage", titleFont: "", bodyFont: "", seoTitle: "", seoDescription: "",
 };
 

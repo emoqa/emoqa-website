@@ -9,7 +9,7 @@ export default function SiteChrome({ header, footer, children }: { header: React
   return (
     <>
       {!isAdmin && header}
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       {!isAdmin && footer}
     </>
   );

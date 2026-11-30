@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Logo from "@/components/site/Logo";
 import { callApi } from "./client-api";
 
 const links = [
   { href: "/admin", label: "Posts" },
   { href: "/admin/media", label: "Media" },
+  { href: "/admin/inquiries", label: "Inquiries" },
   { href: "/admin/settings", label: "Settings" },
 ];
 
@@ -20,8 +22,8 @@ export default function AdminNav({ user }: { user: string }) {
 
   return (
     <header className="adm-nav">
-      <Link href="/admin" className="adm-brand">emoqa <span>blog admin</span></Link>
-      <nav>
+      <Link href="/admin" className="adm-brand" aria-label="EMOQA admin"><Logo /><span>Admin</span></Link>
+      <nav aria-label="Admin">
         {links.map((l) => (
           <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</Link>
         ))}

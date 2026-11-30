@@ -31,7 +31,7 @@ export default function Toolbar({ editor, onImage }: { editor: Editor; onImage: 
       block: e.isActive("heading", { level: 2 }) ? "2" : e.isActive("heading", { level: 3 }) ? "3" : e.isActive("heading", { level: 4 }) ? "4" : "p",
       font: (e.getAttributes("textStyle").fontFamily as string) ?? "",
       size: (e.getAttributes("textStyle").fontSize as string) ?? "",
-      color: (e.getAttributes("textStyle").color as string) ?? "#1D1D1F",
+      color: (e.getAttributes("textStyle").color as string) ?? "#120b33",
       mark: (e.getAttributes("highlight").color as string) ?? "#FFF3B0",
       bold: e.isActive("bold"), italic: e.isActive("italic"), underline: e.isActive("underline"), strike: e.isActive("strike"),
       sub: e.isActive("subscript"), sup: e.isActive("superscript"), code: e.isActive("code"), link: e.isActive("link"),
@@ -99,7 +99,7 @@ export default function Toolbar({ editor, onImage }: { editor: Editor; onImage: 
         <Btn label="Underline" active={s.underline} onClick={() => run().toggleUnderline().run()}><Underline size={ICON} /></Btn>
         <Btn label="Strikethrough" active={s.strike} onClick={() => run().toggleStrike().run()}><Strikethrough size={ICON} /></Btn>
         <label className="adm-color" title="Text colour"><Palette size={ICON} style={{ color: s.color }} />
-          <input type="color" aria-label="Text colour" value={/^#[0-9a-f]{6}$/i.test(s.color) ? s.color : "#1d1d1f"} onChange={(e) => editor.chain().setColor(e.target.value).run()} />
+          <input type="color" aria-label="Text colour" value={/^#[0-9a-f]{6}$/i.test(s.color) ? s.color : "#120b33"} onChange={(e) => editor.chain().setColor(e.target.value).run()} />
         </label>
         <label className="adm-color" title="Highlight colour"><Highlighter size={ICON} />
           <input type="color" aria-label="Highlight colour" value={/^#[0-9a-f]{6}$/i.test(s.mark) ? s.mark : "#fff3b0"} onChange={(e) => editor.chain().setHighlight({ color: e.target.value }).run()} />

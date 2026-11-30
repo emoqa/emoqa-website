@@ -3,7 +3,18 @@
 export const ICONS = ["signage", "health", "ai", "iot", "offline", "kiosk"] as const;
 export type BlogIcon = (typeof ICONS)[number];
 
-export const ACCENTS = ["#4B00A0", "#7B2FBE", "#1B9FFF", "#00A651", "#F7941D"] as const;
+// The logo palette, matching the tokens in app/site.css.
+export const ACCENTS = ["#4a008a", "#0064fa", "#02a54a", "#ff8d02", "#100a2e"] as const;
+
+const OLD_ACCENTS: Record<string, (typeof ACCENTS)[number]> = {
+  "#4B00A0": "#4a008a", "#7B2FBE": "#4a008a", "#1B9FFF": "#0064fa", "#00A651": "#02a54a", "#F7941D": "#ff8d02",
+};
+
+/** Posts written before the redesign keep their stored colour. This shows the matching new one. */
+export const brandAccent = (stored: string) => OLD_ACCENTS[stored] ?? stored;
+
+/** A darker version of an accent that stays readable as text on white. */
+export const accentText = (accent: string) => `color-mix(in srgb, ${accent} 58%, #100a2e)`;
 
 // The --font-* variables are defined in lib/fonts.ts.
 export const FONTS = [
