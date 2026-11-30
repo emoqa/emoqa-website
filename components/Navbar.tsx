@@ -27,6 +27,13 @@ const products = [
     color: "#1B9FFF",
     dot: "#1B9FFF",
   },
+  {
+    name: "Emoqa Print ATM",
+    tagline: "Self-service printing kiosk",
+    href: "/products/print-atm",
+    color: "#FF8D02",
+    dot: "#FF8D02",
+  },
 ];
 
 const navLinks = [

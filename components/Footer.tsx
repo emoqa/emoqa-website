@@ -6,6 +6,7 @@ const footerLinks = {
     { label: "Emoqa Sync (CMS)", href: "/products/cms" },
     { label: "Health Kiosk", href: "/products/healthcare" },
     { label: "AI Agent Suite", href: "/products/ai" },
+    { label: "Print ATM", href: "/products/print-atm" },
   ],
   Services: [
     { label: "Mobile Apps", href: "/services" },

@@ -61,6 +61,26 @@ const projects = [
     tech: ["React 19", "Three.js", "VRM", "FastAPI", "Ollama (qwen3:14b)", "Qdrant", "Whisper"],
     href: "/products/ai",
   },
+  {
+    tag: "Self-Service Printing Kiosk",
+    accent: "#E07A00",
+    accentBg: "rgba(255,141,2,0.08)",
+    num: "04",
+    name: "Emoqa Print ATM",
+    version: "16.5\" Touch Screen  ·  Canon Printer  ·  24×7 Industrial Kiosk",
+    headline: "Print anytime,\nanywhere.",
+    description:
+      "A smart, standalone, plug-and-play print kiosk for campuses, offices, public spaces and enterprises. Fully white-label for your brand. ₹1,30,000 all-inclusive (without GST).",
+    points: [
+      "Send documents, pay securely and print instantly",
+      "Secure payments & digital receipts",
+      "Remote monitoring & management through the admin portal",
+      "Your brand, your look, with a franchise / network add-on",
+    ],
+    tech: ["Windows · 4 GB RAM · 256 GB SSD", "250 pages, up to 900", "DPDP Compliant"],
+    href: "/products/print-atm",
+    image: "/print-atm.webp",
+  },
 ];
 
 export default function ProjectsCarousel() {
@@ -178,9 +198,16 @@ export default function ProjectsCarousel() {
               gap: "16px",
               borderLeft: "1px solid rgba(0,0,0,0.06)",
             }}>
-              <span style={{ fontSize: "140px", fontWeight: 900, color: p.accent, opacity: 0.08, lineHeight: 1 }}>{p.num}</span>
-              <span style={{ fontSize: "28px", fontWeight: 800, color: p.accent, letterSpacing: "-0.03em", textAlign: "center" }}>{p.name}</span>
-              <span style={{ fontSize: "14px", color: p.accent, opacity: 0.55, textAlign: "center", maxWidth: "240px" }}>{p.tag}</span>
+              {"image" in p && p.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.image} alt={`${p.name} kiosk`} style={{ display: "block", width: "100%", maxWidth: "320px", height: "auto", borderRadius: "20px" }} />
+              ) : (
+                <>
+                  <span style={{ fontSize: "140px", fontWeight: 900, color: p.accent, opacity: 0.08, lineHeight: 1 }}>{p.num}</span>
+                  <span style={{ fontSize: "28px", fontWeight: 800, color: p.accent, letterSpacing: "-0.03em", textAlign: "center" }}>{p.name}</span>
+                  <span style={{ fontSize: "14px", color: p.accent, opacity: 0.55, textAlign: "center", maxWidth: "240px" }}>{p.tag}</span>
+                </>
+              )}
             </div>
           </div>
         </div>
