@@ -64,6 +64,14 @@ export default function ProductHero({ p }: { p: Product }) {
         </div>
       </section>
     ),
+    "print-atm": (
+      <section className="ph ph-print">
+        <div className="wrap ph-split">
+          <Copy p={p} />
+          <Render {...p.image} eager sizes="(max-width: 900px) 70vw, 420px" className="ph-img" />
+        </div>
+      </section>
+    ),
     "defence-learning-system": (
       <section className="ph ph-defence on-dark">
         <div className="wrap">

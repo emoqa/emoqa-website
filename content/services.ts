@@ -86,7 +86,7 @@ export const services: Service[] = [
     ],
     deliver: ["Product architecture", "Component and device selection", "Prototype hardware", "Firmware and device software", "Integration testing and deployment"],
     fit: ["You need a kiosk or terminal built around a workflow", "Several devices must feed one system", "A device idea needs a working prototype", "Existing equipment should become connected"],
-    products: ["healthcare-kiosk", "defence-learning-system"],
+    products: ["healthcare-kiosk", "defence-learning-system", "print-atm"],
     cta: "Tell Us What You Want to Build",
   },
   {
@@ -110,7 +110,7 @@ export const services: Service[] = [
     ],
     deliver: ["A single plan and point of contact", "Prototype or proof of concept", "Production-ready product", "On-site installation", "Ongoing support"],
     fit: ["The product has both physical and digital parts", "You want one accountable partner", "You are taking a concept toward manufacture", "Several sites need the same solution"],
-    products: ["healthcare-kiosk", "digital-signage-cms", "defence-learning-system"],
+    products: ["healthcare-kiosk", "digital-signage-cms", "defence-learning-system", "print-atm"],
     cta: "Tell Us What You Want to Build",
   },
   {

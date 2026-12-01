@@ -289,12 +289,22 @@ summary::-webkit-details-marker { display: none; }
 .shelf [data-p="ai-teacher"] { grid-column: span 4; --bg: var(--blue); --fg: #fff; }
 .shelf [data-p="virtual-try-on"] { grid-column: span 4; --bg: #ffe9cd; }
 .shelf [data-p="defence-learning-system"] { grid-column: span 4; --bg: var(--ink); --fg: #fff; }
+/* Print ATM: full-width card, picture beside the text */
+.shelf [data-p="print-atm"] { grid-column: 1 / -1; --bg: #efe6fb; }
+.shelf [data-p="print-atm"] a { flex-direction: row; align-items: center; justify-content: space-between; }
+.shelf [data-p="print-atm"] .shelf-pic { flex: 0 0 auto; min-height: 0; }
+.shelf [data-p="print-atm"] .shelf-pic img { max-height: 380px; }
 .sec:not(.sec-mist) .shelf [data-p="digital-signage-cms"] { --bg: var(--mist-2); }
 @media (max-width: 900px) {
   .shelf li, .shelf li[data-p] { grid-column: span 6; grid-row: auto; }
+  .shelf li[data-p="print-atm"] { grid-column: 1 / -1; }
   .shelf .shelf-pic img, .shelf [data-p="healthcare-kiosk"] .shelf-pic img { max-height: 280px; }
 }
-@media (max-width: 620px) { .shelf li, .shelf li[data-p] { grid-column: 1 / -1; } }
+@media (max-width: 620px) {
+  .shelf li, .shelf li[data-p] { grid-column: 1 / -1; }
+  .shelf [data-p="print-atm"] a { flex-direction: column; align-items: stretch; }
+  .shelf [data-p="print-atm"] .shelf-pic img { max-height: 280px; }
+}
 
 /* Process rail */
 .rail { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-bottom: 56px; }
@@ -497,6 +507,10 @@ summary::-webkit-details-marker { display: none; }
 .to-thumb { display: block; height: 76px; margin-bottom: 6px; overflow: hidden; position: relative; }
 .to-thumb img { position: absolute; width: 190%; max-width: none; left: -45%; top: -6%; }
 .to-thumb[data-set="jewellery"] img { width: 220%; left: -42%; top: -40%; }
+
+.ph-print { background: linear-gradient(#efe6fb, #f8f5fd); padding-bottom: clamp(40px, 5vw, 72px); }
+.ph-print .ph-img { justify-self: center; width: auto; max-height: min(76vh, 660px); }
+@media (max-width: 900px) { .ph-print .ph-img { max-height: 460px; } }
 
 .ph-defence { background: var(--ink); padding-bottom: clamp(56px, 6vw, 96px); }
 .ph-defence .ph-copy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 56px; align-items: end; }
