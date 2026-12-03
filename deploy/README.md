@@ -33,10 +33,17 @@ Check it on the VPS: `curl -I http://127.0.0.1:3010/blogs/`
 
 ## 3. Create the admin login
 
+The site now runs with PM2 from `/opt/emoqa-website` (see `pm2.config.js`), with its data in `/var/data/emoqa-website`.
+
+Without SSH: add the repository secrets `BLOG_ADMIN_USERNAME` and `BLOG_ADMIN_PASSWORD`, then run the
+**Create blog admin** workflow in GitHub Actions. With SSH:
+
 ```bash
-cd /var/www/emoqa-app/current
-sudo -u emoqa BLOG_DATA_DIR=/var/lib/emoqa-blog node --disable-warning=ExperimentalWarning scripts/admin-password.mjs
+cd /opt/emoqa-website
+BLOG_DATA_DIR=/var/data/emoqa-website node --disable-warning=ExperimentalWarning scripts/admin-password.mjs
 ```
+
+The admin then adds writers, resets their passwords or removes them on the **Team** page in `/admin`.
 
 ## 4. Switch nginx
 

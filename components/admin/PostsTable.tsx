@@ -17,7 +17,7 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "trash", label: "Trash" },
 ];
 
-export default function PostsTable({ rows, counts }: { rows: Row[]; counts: Record<PostState, number> }) {
+export default function PostsTable({ rows, counts, canDelete }: { rows: Row[]; counts: Record<PostState, number>; canDelete: boolean }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("all");
   const [query, setQuery] = useState("");
@@ -73,7 +73,7 @@ export default function PostsTable({ rows, counts }: { rows: Row[]; counts: Reco
                     {r.state === "trash" ? (
                       <>
                         <button disabled={busy === r.id} onClick={() => run(r, "restore")}>Restore</button>
-                        <button disabled={busy === r.id} className="danger" onClick={() => run(r, "delete")}>Delete forever</button>
+                        {canDelete && <button disabled={busy === r.id} className="danger" onClick={() => run(r, "delete")}>Delete forever</button>}
                       </>
                     ) : (
                       <>
