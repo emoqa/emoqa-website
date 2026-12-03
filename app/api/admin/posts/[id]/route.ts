@@ -14,4 +14,4 @@ export const PATCH = api<Ctx>(async (req, { params }) => {
 export const DELETE = api<Ctx>(async (_req, { params }) => {
   await deletePost(parseId((await params).id));
   return Response.json({ ok: true });
-});
+}, { adminOnly: true });
