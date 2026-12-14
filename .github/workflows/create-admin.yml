@@ -1,0 +1,44 @@
+# Creates the first blog admin on the live server, or resets an admin's password.
+# 1. Settings > Secrets and variables > Actions > New repository secret:
+#      BLOG_ADMIN_USERNAME  e.g. admin (letters, numbers, dots, dashes or underscores)
+#      BLOG_ADMIN_PASSWORD  at least 12 characters
+# 2. Actions > Create blog admin > Run workflow.
+# 3. Sign in at https://www.emoqa.in/admin/ and add writers on the Team page.
+#    You can delete the two secrets afterwards.
+name: Create blog admin
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create-admin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the secrets
+        env:
+          ADMIN_USERNAME: ${{ secrets.BLOG_ADMIN_USERNAME }}
+          ADMIN_PASSWORD: ${{ secrets.BLOG_ADMIN_PASSWORD }}
+        run: |
+          if [ -z "$ADMIN_USERNAME" ] || [ -z "$ADMIN_PASSWORD" ]; then
+            echo "::error::Add the BLOG_ADMIN_USERNAME and BLOG_ADMIN_PASSWORD repository secrets first."
+            exit 1
+          fi
+          # Base64 keeps quotes and other symbols in the password intact on the way to the server.
+          encoded=$(printf '%s' "$ADMIN_PASSWORD" | base64 -w0)
+          echo "::add-mask::$encoded"
+          echo "ADMIN_PASSWORD_B64=$encoded" >> "$GITHUB_ENV"
+
+      - name: Save the login on the server
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          ADMIN_USERNAME: ${{ secrets.BLOG_ADMIN_USERNAME }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          envs: ADMIN_USERNAME,ADMIN_PASSWORD_B64
+          script: |
+            set -e
+            cd /opt/emoqa-website
+            # Same data folder as pm2.config.js
+            BLOG_DATA_DIR=/var/data/emoqa-website node --disable-warning=ExperimentalWarning scripts/admin-password.mjs

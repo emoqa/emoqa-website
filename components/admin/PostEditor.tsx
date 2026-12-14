@@ -45,10 +45,10 @@ function toLocal(iso: string | null) {
 
 const images = (list?: FileList | null) => Array.from(list ?? []).filter((f) => f.type.startsWith("image/"));
 
-export default function PostEditor({ post, categories }: { post: Post | null; categories: string[] }) {
+export default function PostEditor({ post, categories, defaultAuthor }: { post: Post | null; categories: string[]; defaultAuthor?: string }) {
   const router = useRouter();
   const [saved, setSaved] = useState<Post | null>(post);
-  const [fields, setFields] = useState<Fields>(post ? fieldsOf(post) : EMPTY);
+  const [fields, setFields] = useState<Fields>(post ? fieldsOf(post) : { ...EMPTY, author: defaultAuthor || EMPTY.author });
   const [tagText, setTagText] = useState(post?.tags.join(", ") ?? "");
   const [slugEdited, setSlugEdited] = useState(!!post);
   const [timing, setTiming] = useState<"now" | "date">(post?.publishAt ? "date" : "now");

@@ -6,7 +6,7 @@ import type { MediaItem } from "@/lib/blog-types";
 import { callApi, messageOf, uploadImage } from "./client-api";
 
 /** The media page, and also the image picker when onPick is given. */
-export default function MediaLibrary({ onPick }: { onPick?: (item: MediaItem) => void }) {
+export default function MediaLibrary({ onPick, canDelete = false }: { onPick?: (item: MediaItem) => void; canDelete?: boolean }) {
   const [items, setItems] = useState<MediaItem[] | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -74,7 +74,7 @@ export default function MediaLibrary({ onPick }: { onPick?: (item: MediaItem) =>
               {onPick
                 ? <button type="button" onClick={() => onPick(item)}>Use image</button>
                 : <button type="button" onClick={() => copy(item)}>{copied === item.name ? "Copied" : "Copy link"}</button>}
-              {!onPick && <button type="button" className="danger" onClick={() => remove(item)}>Delete</button>}
+              {!onPick && canDelete && <button type="button" className="danger" onClick={() => remove(item)}>Delete</button>}
             </div>
           </figure>
         ))}

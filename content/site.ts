@@ -96,3 +96,25 @@ export const projects: Project[] = [
   { title: "Hardware-integrated systems", sector: "Cross-industry", challenge: "Make sensors, peripherals and software behave as one product.", built: "Embedded and IoT devices, device communication layers and touchscreen systems.", disciplines: ["software", "hardware", "deployment"], href: "/services/hardware-engineering" },
   { title: "Custom AI projects", sector: "Cross-industry", challenge: "Apply AI to a specific process, on the client’s own data and infrastructure.", built: "Assistants, computer vision and AI integration into existing systems, in the cloud or on premise.", disciplines: ["software", "ai"], href: "/services/ai-development" },
 ];
+
+/** The people behind EMOQA, from "Emoqa Team.pdf". Photos are in public/team. */
+export type TeamMember = { name: string; role: string; group: string; photo: string; bio: string };
+
+export const team: TeamMember[] = [
+  {
+    name: "Ronit Nandeshwar", role: "CEO & Founder", group: "Leadership", photo: "/team/ronit-nandeshwar",
+    bio: "Driving Emoqa’s vision and strategic growth through leadership, innovation, and a commitment to building technology that creates business value.",
+  },
+  {
+    name: "Saurabh Veer", role: "Software Developer", group: "Operations", photo: "/team/saurabh-veer",
+    bio: "Building and improving software experiences with a focus on functionality, performance, and delivering solutions that meet user needs.",
+  },
+  {
+    name: "Rohit Mehatre", role: "Software Developer", group: "Tech team", photo: "/team/rohit-mehatre",
+    bio: "Turning ideas into functional software through development, problem-solving, and building reliable digital solutions.",
+  },
+  {
+    name: "Karan Usewar", role: "Software Developer", group: "Tech team", photo: "/team/karan-usewar",
+    bio: "Bringing concepts to life through coding, creative thinking, and developing technology solutions that support business requirements.",
+  },
+];

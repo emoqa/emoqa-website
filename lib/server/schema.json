@@ -9,5 +9,7 @@
   "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
   "CREATE TABLE IF NOT EXISTS media_files (name TEXT PRIMARY KEY, bytes BLOB NOT NULL)",
   "CREATE TABLE IF NOT EXISTS attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT NOT NULL, at INTEGER NOT NULL)",
-  "CREATE INDEX IF NOT EXISTS attempts_key ON attempts (key, at)"
+  "CREATE INDEX IF NOT EXISTS attempts_key ON attempts (key, at)",
+  "CREATE TABLE IF NOT EXISTS users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  username TEXT NOT NULL UNIQUE COLLATE NOCASE,\n  name TEXT NOT NULL DEFAULT '',\n  password_hash TEXT NOT NULL,\n  role TEXT NOT NULL CHECK (role IN ('admin', 'writer')),\n  created_at TEXT NOT NULL\n)",
+  "CREATE TABLE IF NOT EXISTS user_sessions (\n  token_hash TEXT PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  expires_at INTEGER NOT NULL\n)"
 ]

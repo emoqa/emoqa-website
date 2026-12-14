@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/server/auth";
 import { listInquiries } from "@/lib/server/inquiries";
 
 export default async function InquiriesPage() {
-  await requireAdmin();
+  await requireAdmin(); // writers are sent back to Posts
   const rows = await listInquiries();
   return (
     <>

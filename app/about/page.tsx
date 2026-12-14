@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DISCIPLINE_COLOR, Mark } from "@/components/site/Logo";
 import { ClosingCta, Head, PageHead, Render } from "@/components/site/ui";
-import { disciplines } from "@/content/site";
+import { disciplines, team } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = pageMeta(
@@ -62,6 +62,28 @@ export default function AboutPage() {
           <Head title="From screens you touch to systems you never see">Kiosks, phones, displays and offline systems, along with the software and AI behind them.</Head>
           <Render src="/renders/signage" width={1800} height={1200} alt="Displays running EMOQA Signage CMS" sizes="(max-width: 900px) 100vw, 1000px" className="vis-wide" />
           <div className="actions"><Link href="/projects" className="btn">See Project Experience</Link></div>
+        </div>
+      </section>
+
+      <section className="sec" id="team" aria-labelledby="team-title">
+        <div className="wrap">
+          <Head title="The people behind EMOQA" id="team-title">
+            We’re more than a technology team. We’re thinkers, creators and problem-solvers working together to turn ideas into impactful technology solutions.
+          </Head>
+          <ul className="team">
+            {team.map((m, i) => (
+              <li key={m.name} className={i === 0 ? "team-lead" : undefined}>
+                <Render src={m.photo} width={800} height={800} alt={`${m.name}, ${m.role}`} sizes={i === 0 ? "(max-width: 760px) 100vw, 480px" : "(max-width: 760px) 100vw, 400px"} className="team-photo" />
+                <div className="team-text">
+                  <p className="team-group">{m.group}</p>
+                  <h3>{m.name}</h3>
+                  <p className="team-role">{m.role}</p>
+                  <p className="team-bio">{m.bio}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="team-close"><strong>People. Passion. Possibilities.</strong> Together, we’re building what’s next.</p>
         </div>
       </section>
 

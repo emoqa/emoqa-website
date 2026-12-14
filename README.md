@@ -37,7 +37,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Blog admin portal
 
-- Write posts at `/admin`. Create the login, or reset its password, with `npm run admin:password`.
+- Write posts at `/admin`. Create the first admin, or reset an admin's password, with `npm run admin:password`
+  (on the live server: the **Create blog admin** GitHub workflow). Admins add writers on the **Team** page.
 - Posts, the login and uploaded images live in `data/` (git-ignored). Back this folder up.
 - Set `BLOG_DATA_DIR` to keep that folder somewhere else. In production it must be outside the deploy folder.
 - The site now needs a Node 22 server instead of static hosting. See [deploy/README.md](deploy/README.md).

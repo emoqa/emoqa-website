@@ -14,13 +14,20 @@ function sameOrigin(req: Request) {
 
 type Handler<C> = (req: Request, ctx: C) => Promise<Response> | Response;
 
-/** Wraps an API handler: blocks cross-site writes, requires login, and turns errors into JSON. */
-export function api<C>(handler: Handler<C>, options: { public?: boolean; origins?: string[] } = {}) {
+/**
+ * Wraps an API handler: blocks cross-site writes, requires login (and the admin role when
+ * adminOnly is set), and turns errors into JSON.
+ */
+export function api<C>(handler: Handler<C>, options: { public?: boolean; adminOnly?: boolean; origins?: string[] } = {}) {
   return async (req: Request, ctx: C): Promise<Response> => {
     try {
       const known = options.origins?.includes(req.headers.get("origin") ?? "");
       if (req.method !== "GET" && !known && !sameOrigin(req)) throw new ApiError(403, "Request blocked.");
-      if (!options.public && !(await getSession())) throw new ApiError(401, "Your session has ended. Please sign in again.");
+      if (!options.public) {
+        const user = await getSession();
+        if (!user) throw new ApiError(401, "Your session has ended. Please sign in again.");
+        if (options.adminOnly && user.role !== "admin") throw new ApiError(403, "Only an admin can do that.");
+      }
       const res = await handler(req, ctx);
       res.headers.set("Cache-Control", "no-store");
       return res;
